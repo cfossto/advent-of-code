@@ -61,7 +61,7 @@ func findAnswer(inputs []int) int {
 func SolutionDay1(){
 	ids := make(map[int]int)
 
-	inputs, err := helpers.ReadInputsFromFile("/Users/christopherfossto/Desktop/advent-of-code/advent-of-code/internal/y2026/day01/input.txt")
+	inputs, err := helpers.ReadInputsFromFile("input.txt")
 	if err != nil {
 		log.Fatal(err)
 	}
