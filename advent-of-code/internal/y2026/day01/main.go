@@ -41,7 +41,7 @@ func SolutionDay1() {
 
 	ids := make(map[int]int) // Init map
 
-	inputs, err := helpers.ReadInputsFromFile("input.txt") // inputs.txt is not version controlled
+	inputs, err := helpers.ReadInts("input.txt") // inputs.txt is not version controlled
 	if err != nil {
 		log.Fatal(err)
 	}

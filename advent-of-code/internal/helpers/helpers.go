@@ -11,14 +11,14 @@ import (
 	"strings"
 )
 
-func ReadInputsFromFile(filename string) ([]int, error) {
+func ReadLines(filename string) ([]string, error) {
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err
 	}
 	defer file.Close()
 
-	var inputs []int
+	var lines []string
 	scanner := bufio.NewScanner(file)
 
 	for scanner.Scan() {
@@ -26,7 +26,24 @@ func ReadInputsFromFile(filename string) ([]int, error) {
 		if line == "" {
 			continue // Skip empty lines
 		}
+		lines = append(lines, line)
+	}
 
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+
+	return lines, nil
+}
+
+func ReadInts(filename string) ([]int, error) {
+	lines, err := ReadLines(filename)
+	if err != nil {
+		return nil, err
+	}
+
+	inputs := make([]int, 0, len(lines))
+	for _, line := range lines {
 		num, err := strconv.Atoi(line)
 		if err != nil {
 			return nil, fmt.Errorf("invalid number %q: %w", line, err)
@@ -34,11 +51,21 @@ func ReadInputsFromFile(filename string) ([]int, error) {
 		inputs = append(inputs, num)
 	}
 
-	if err := scanner.Err(); err != nil {
+	return inputs, nil
+}
+
+func ReadGrid(filename string) ([][]rune, error) {
+	lines, err := ReadLines(filename)
+	if err != nil {
 		return nil, err
 	}
 
-	return inputs, nil
+	grid := make([][]rune, len(lines))
+	for i, line := range lines {
+		grid[i] = []rune(line)
+	}
+
+	return grid, nil
 }
 
 
