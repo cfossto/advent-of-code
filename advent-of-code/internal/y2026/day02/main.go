@@ -8,7 +8,7 @@ import (
 
 func main(){
 
-	 r, _ := helpers.ReadLines("input.txt")
+	r, _ := helpers.ReadLines("input.txt")
 	Solve(strings.Join(r,""))
 
 }
