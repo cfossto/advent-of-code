@@ -20,19 +20,30 @@ func checkInputsInMap(inputs []int, m map[int]int) {
 	}
 }
 
-func extractTopThree[K comparable, V cmp.Ordered](m map[K]V) []K {
+func extractTopN[K comparable, V cmp.Ordered](n int, m map[K]V) []K {
 	keys := slices.Collect(maps.Keys(m))
 
 	slices.SortFunc(keys, func(a, b K) int {
 		return cmp.Compare(m[b], m[a])
 	})
 
-	top3 := keys[:min(3, len(keys))]
-	fmt.Println("Top 3:", top3)
-	return top3
+	topN := keys[:min(n, len(keys))]
+	fmt.Printf("Top %d:\n", topN)
+	return topN
 }
 
-func findAnswer(inputs []int) int {
+func extractBottomN[K comparable, V cmp.Ordered](n int, m map[K]V) []K{
+	keys := slices.Collect(maps.Keys(m))
+	slices.SortFunc(keys, func (a, b K) int {
+		return -cmp.Compare(m[b], m[a])
+	})
+
+	bN := keys[:min(n, len(keys))]
+	fmt.Printf("Bottom %d:\n", bN)
+	return bN
+}
+
+func findTop3Answer(inputs []int) int {
 	if len(inputs) == 0 {
 		return 0
 	}
@@ -54,8 +65,12 @@ func SolutionDay1(){
 	}
 
 	checkInputsInMap(inputs, ids)
-	three := extractTopThree(ids)
-	answer := findAnswer(three)
+	three := extractTopN(3,ids)
+	answer := findTop3Answer(three)
+
+	bb3 := extractBottomN(3, ids)
+	b3 := findTop3Answer(bb3)
 
 	fmt.Println(answer)
+	fmt.Println(b3)
 }
