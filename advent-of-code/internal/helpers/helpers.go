@@ -98,3 +98,17 @@ func ExtractN[K comparable, V cmp.Ordered](n int, m map[K]V, order SortOrder) []
 
 	return topN
 }
+
+
+
+func dotProduct(a, b []int) int {
+	sum := 0
+	for c:= 0; c < len(a); c++ {
+		sum += a[c] * b[c]
+	}
+	return sum
+}
+
+func countRectangels(k int) int {
+	return k*(k-1)/2
+}
