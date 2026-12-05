@@ -8,14 +8,6 @@ import (
 
 func main(){
 
-	/*
-	m, err := loadAsMatrix("inputs.txt")
-	if err != nil {
-		fmt.Println("Error:", err)
-		return
-	}
-
-	fmt.Println("Rectangles:", countSquares(m))*/
 	points, pointSet := loadAsSparse("inputs.txt")
 	k := countSquares2(points, pointSet, true)
 	fmt.Println(k)
@@ -24,7 +16,7 @@ func main(){
 
 
 // This is the naive solution and extreme in optimization. R^3 is not ok.
-// This is also why you should not sparr against an AI.
+// This is also why you should not spar against an AI.
 // I literally do not condone this solution, but it was the first try.
 // Wanted to solve it with matrix operations, failed. Got this sh-t code. Sorry.
 func countSquares(matrix [][]int) int {
@@ -71,7 +63,7 @@ A perfect square then is:
 (x2 - x1 == y2 - y1)
 
 However, every route from here will end up in an ugly triple-loop function.
-Which I genuinly hate.
+Which I genuinely hate.
 
 So we are trying a thing I wanted from start - a sparse and discrete method.
 */
@@ -113,6 +105,7 @@ func countSquares2(points []Point, pointSet map[Point]struct{}, allowTilted bool
 }
 
 
+// NOTE: THIS ONE WAS USED WHEN I TRIED TO A COUPLE OF MATRIX OPERATIONS.
 // We need to load it as a proper matrix in order to handle the input size
 // and to make proper operations on it. First I wanted to do matrix operations.
 // That was the wrong solution. However, for the purpose of coordinate manipulation
