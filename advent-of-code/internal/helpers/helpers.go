@@ -109,6 +109,6 @@ func dotProduct(a, b []int) int {
 	return sum
 }
 
-func countRectangels(k int) int {
+func countK(k int) int {
 	return k*(k-1)/2
 }
