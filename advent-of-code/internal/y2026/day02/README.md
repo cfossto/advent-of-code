@@ -1,8 +1,8 @@
-Day02 - The robot that went
+# Day02 - The robot that went
 
 This was a fun assignment. As of this commit, I have only completed the first half of the puzzle. However, I already have an idea for how to maximize the travel of our friend—the bot—with just a few minor changes.
 
-How did it start?
+## How did it start?
 
 From the beginning, a few things stood out to me:
 1. We are working inside a fixed, repeating space of 6 states.
@@ -12,7 +12,7 @@ From the beginning, a few things stood out to me:
 
 I actually started out trying to solve this with bitmasks and binary shifts, only to scrap it when I realized I was over-engineering the problem. Instead, I settled on a clean modular arithmetic approach.
 
-How did I think?
+## How did I think?
 
 In a fixed, repeating 6-state space, each color can be represented by a 0-based index from 0 to 5, making one full cycle 6 steps long. As we follow the input instructions, we need to track both where we are (curr) and where we are going (next).
 
