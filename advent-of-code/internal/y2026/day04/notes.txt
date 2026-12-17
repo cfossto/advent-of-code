@@ -1,0 +1,16 @@
+1. Ordered list of barcode colors
+2. len 3 = 1 instruction (can be anything) aka (???)
+    a. can produce any variant
+3. ?x produces any color
+
+
+Colors
+red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
+
+in order:
+
+b, g, o, r, v, y
+
+
+
+"Instead, you'll need to give it the shortest sequence of instructions possible. If you provide the printer with merely rgb, then it will repeat that sequence until the correct length is reached"
