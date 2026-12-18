@@ -2,18 +2,18 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"slices"
 )
 
 func main() {
 
-	n := []int{1,2,3}
+	var n []int
 
-	digitToOctal(&n)
-	digitToOctal(&n)
-
+	pressA(&n, 9)
+	starA(&n, 9)
+	pressAB(1,9, n)
 	fmt.Println(n)
-
 }
 
 func fromDigits(digits []int) int {
@@ -78,3 +78,12 @@ func pressBKSP(s *[]int) {
 		*s = (*s)[:len(*s)-1]
 	}
 }
+
+func pressDivide(s *[]int, i int) {
+	n := fromDigits(*s)
+	factor := n / i
+	n = int(math.Floor(float64(factor)))
+	*s = toDigits(n)
+
+}
+
