@@ -6,15 +6,22 @@ import (
 )
 
 func main() {
-	t := 0
 
-	var n []int
-	pressA(&n, t)      // n is [0]
-	pressA(&n, 123)    // n is [0 1 2 3]
-	starA(&n, 11)      // 123 * 11 = 1353 -> n is [1 3 5 3]
-	pressAB(3, 5, n)   // replaces 3 with 5 -> n is [1 5 5 5]
+	n := []int{1,2,3}
 
-	fmt.Println(n)     // Output: [1 5 5 5]
+	digitToOctal(&n)
+	digitToOctal(&n)
+
+	fmt.Println(n)
+
+}
+
+func fromDigits(digits []int) int {
+	res := 0
+	for _, d := range digits {
+		res = res*10 + d
+	}
+	return res
 }
 
 // Helper to split an integer into a slice of individual digits
@@ -31,19 +38,31 @@ func toDigits(num int) []int {
 	return digits
 }
 
+func digitToOctal(s *[]int) {
+	num := fromDigits(*s)
+	if num == 0 {
+		*s = []int{0}
+		return
+	}
+
+	var octalDigits []int
+	for num > 0 {
+		octalDigits = append(octalDigits, num%8)
+		num /= 8
+	}
+	slices.Reverse(octalDigits)
+	*s = octalDigits
+}
+
 func pressA(s *[]int, A int) {
 	*s = append(*s, toDigits(A)...)
 }
 
 func starA(s *[]int, A int) {
-	if len(*s) < 1 {
+	if len(*s) == 0 {
 		return
 	}
-	res := 0
-	for _, num := range *s {
-		res = res*10 + num
-	}
-	*s = toDigits(res * A)
+	*s = toDigits(fromDigits(*s) * A)
 }
 
 func pressAB(current int, replacable int, l []int) {
